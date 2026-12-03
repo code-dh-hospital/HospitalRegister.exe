@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1204.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đóng gói phát hành lại `HospitalRegister.exe` đồng bộ đầy đủ với `DH.PublicCLS.dll` (`3.26.1203.1`), `OTH.XForms.v.1.0.dll` (`1.26.1203.0`) và `OTH.Entity.dll` (`1.26.1203.0`) trên `dhlibraries`.
+- 🐛: Đảm bảo bản đóng gói CI `HospitalRegister.exe` mang đúng `DH.PublicCLS.dll v.3.26.1203.1` hỗ trợ mapping `EOptionPACS.ModalityGroupMap` theo `dmloaicls` và nút `Gửi Thông tin hành chính sang PACS`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1058
+- 📗: Đọc cấu hình JSON `EOptionPACS.ModalityGroupMap` trong `current.coderun`, tra cứu `current.dmcls.maloai` & `current.dmloaicls`. Tài liệu mô tả: [Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-Tich-hop-PACS-VIETRAD-JSON-va-InsertDiagnose-issue-1058.md)
+- 📕: Đóng gói lại bộ cài `Register` đồng bộ đầy đủ DLL mới nhất từ `dhlibraries`.
+
 ## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ phân hệ Tiếp nhận (`HospitalRegister.exe`) sử dụng `DH.PublicCLS` mới hỗ trợ `EOptionPACS.ModalityGroupMap` (`dmloaicls.maloai -> orders[].group`), menu `Gửi Thông tin hành chính sang PACS` và kiểm tra điều kiện gửi PACS an toàn theo `kho`/`maloai`.
 - 🐛: Tránh lỗi sai nhóm máy khi gửi chỉ định từ Tiếp nhận / Đăng ký khám và sử dụng `XMsgBox` HTML đồng bộ toàn hệ thống.
