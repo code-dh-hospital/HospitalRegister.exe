@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL: HosReg.Code, DH.PublicCLS, OTH.Entity] Cập nhật phân hệ Tiếp nhận (`Register.exe`) tích hợp chế độ gửi PACS sau khi thu viện phí (`ModernFramework + AfterPayment`), hộp thoại cảnh báo xác nhận `XMsgBox` HTML khi gửi tay dịch vụ chưa thu, cùng bản sửa sau review (C1–C4, H1/H4, M1–M3).
+- 🐛: Đóng gói lại `Register.exe` với `HosReg.Code` và `DH.PublicCLS` mới nhất sau rà soát review (YEUCAU #1081).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi schema CSDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: Tại Tiếp nhận (`Register`), khi bật `AfterPayment`, chỉ định chưa thu sẽ chờ thu tại Fees; nếu cần gửi gấp, nhân viên chọn menu `Gửi PACS` và xác nhận trên hộp thoại cảnh báo.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-frmcanlamsang-canhbao-guitay-chuathu.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.3.26.1204.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612040-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đóng gói phát hành lại `HospitalRegister.exe` đồng bộ đầy đủ với `DH.PublicCLS.dll` (`3.26.1203.1`), `OTH.XForms.v.1.0.dll` (`1.26.1203.0`) và `OTH.Entity.dll` (`1.26.1203.0`) trên `dhlibraries`.
 - 🐛: Đảm bảo bản đóng gói CI `HospitalRegister.exe` mang đúng `DH.PublicCLS.dll v.3.26.1203.1` hỗ trợ mapping `EOptionPACS.ModalityGroupMap` theo `dmloaicls` và nút `Gửi Thông tin hành chính sang PACS`.
