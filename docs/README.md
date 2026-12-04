@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật từ `HosReg.Code`: Bổ sung **`BAĐT - Ký số Phiếu nghỉ ốm`** và **`BAĐT - Hủy Ký Phiếu nghỉ ốm`** trên `FrmNghiOm` (mở từ Danh sách BN đã đăng ký `FrmDangKyBH`), gửi ký số BAĐT qua `HOSO.KySoEMR` với mã mẫu `EMR130018`.
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1083](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083#issuecomment-56853)
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+
 ## [v.3.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612042-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Tổng hợp DLL: DH.PublicCLS] Đóng gói lại `Register.exe` với hotfix N1–N3 của `DH.PublicCLS` (YEUCAU #1081): chuẩn hóa tách hóa đơn theo `hdthudichvu = 1/2/3/4` + `dichvu`, sửa tên cột ngày fallback chẩn đoán `ngaygio`/`ngaykcb`, và loại bỏ wildcard `_` khi so khớp `soctvpcl`.
 - 🐛: Đảm bảo phân hệ Tiếp nhận đồng bộ bản `DH.PublicCLS` mới nhất sau tái kiểm toán.
