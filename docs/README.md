@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612045-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612045-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612045-NasDHSolutions.json)</sup></sup></sub>
+- ✨: QĐ 3556/QĐ-BYT (Phát hành đồng bộ `HospitalRegister.exe` kèm `HosReg.Code.dll` mới nhất): cập nhật điều kiện bắt buộc nhập họ tên cha hoặc họ tên mẹ trên `FrmNghiOm` sang kiểm tra tuổi `< 7` theo ngày sinh (`ccboNgaySinh`) và đồng bộ dữ liệu tra cứu/tiếp đón MCCT trên `FrmDangKyBH`.
+- 🐛: Khắc phục lỗi `FrmNghiOm` kiểm tra thẻ chứa `"TE"` thay vì kiểm tra trẻ em dưới 7 tuổi theo Thông tư 25/2025/TT-BYT và QĐ 3556/QĐ-BYT.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Không thay đổi cấu trúc CSDL tại `Register`. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Tiếp nhận (`HospitalRegister.exe`) -> Đăng ký BHYT (`FrmDangKyBH` tra cứu MCCT) và Giấy chứng nhận nghỉ việc hưởng BHXH (`FrmNghiOm`: trẻ em `< 7` tuổi bắt buộc nhập họ tên cha hoặc mẹ).
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-register-frmdangkybh-tracuumcct.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-register-frmnghiom-chancanhbaotre7tuoi.jpg)
+
 ## [v.3.26.1204.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ `HosReg.Code` (`FrmNghiOm` ký số BAĐT Phiếu nghỉ ốm `EMR130018`) và phát hành `HospitalRegister.exe`.
 - 🐛: Không phát sinh.
