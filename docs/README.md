@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1204.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612044-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ `HosReg.Code` (`FrmNghiOm` ký số BAĐT Phiếu nghỉ ốm `EMR130018`) và phát hành `HospitalRegister.exe`.
+- 🐛: Không phát sinh.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+
 ## [v.3.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612043-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật từ `HosReg.Code`: Bổ sung **`BAĐT - Ký số Phiếu nghỉ ốm`** và **`BAĐT - Hủy Ký Phiếu nghỉ ốm`** trên `FrmNghiOm` (mở từ Danh sách BN đã đăng ký `FrmDangKyBH`), gửi ký số BAĐT qua `HOSO.KySoEMR` với mã mẫu `EMR130018`.
 - 🐛: Không phát sinh.
