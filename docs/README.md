@@ -6,6 +6,26 @@
 
 #
 
+## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Build và phát hành đồng bộ `HospitalRegister.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`).
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalRegister.exe` đồng bộ phiên bản DLL QĐ 3556 mới nhất (tiếp nhận, check-in thẻ BHYT).
+- ✨: Cập nhật từ `HosReg.Code`: Bổ sung **`BAĐT - Ký số Phiếu nghỉ ốm`** và **`BAĐT - Hủy Ký Phiếu nghỉ ốm`** trên `FrmNghiOm` (mở từ Danh sách BN đã đăng ký `FrmDangKyBH`), gửi ký số BAĐT qua `HOSO.KySoEMR` với mã mẫu `EMR130018`.
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1083](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083#issuecomment-56853 (hdhiswork/YEUCAU#1083))
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+- ✨: Cập nhật từ `HosReg.DataAccess`: Không phát sinh tính năng mới.
+- 🐛: Sửa lỗi SQL `42601: each UNION query must have the same number of columns` khi nạp `Danh sách bệnh nhân đăng ký` trên `FrmDangKyBH` (`DmBenhNhanAdapter.GetBenhNhanDK`, nhánh `pTaiKham == 1`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1124
+- 📗: [Mo-ta-loi-1124-sua-sql-union-ds-dang-ky.md](../../Mo-ta-he-thong/REGISTER/Mo-ta-loi-1124-sua-sql-union-ds-dang-ky.md)
+- 📕: Trên `FrmDangKyBH`, chọn tab `Danh sách bệnh nhân đăng ký` hoặc bấm Làm mới (`btnRefreshDK`) nạp danh sách bệnh nhân bình thường.
+  - ![Danh sách bệnh nhân đăng ký](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1124/202612051326-395_debug-image-register-frmdangkybh-bridge-dsdangky.png)
+  - 🎬 [Video kiểm chứng Bridge (48s)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1124/202612051326-397_video_agy-issue-1124-dangkybh_1796477211733.mp4)
+
 ## [v.3.26.1205.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612050-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612050-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612050-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật từ `HosReg.DataAccess`: Không phát sinh tính năng mới.
 - 🐛: Sửa lỗi SQL `42601: each UNION query must have the same number of columns` khi nạp `Danh sách bệnh nhân đăng ký` trên `FrmDangKyBH` (`DmBenhNhanAdapter.GetBenhNhanDK`, nhánh `pTaiKham == 1`).
