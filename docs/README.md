@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật từ `HosReg.Code`: Hỗ trợ mở nhanh danh sách bác sĩ chỉ định và danh sách ICD bằng phím `Enter` / `F2` trên form Chỉ định DVKT tự do (`FrmCanLamSang`); giới hạn phím tắt `F2` gọi ký số CLS chỉ hoạt động ở trạng thái `Xem`.
+- 🐛: Sửa lỗi `FrmCanLamSang` bị mất hiển thị Bác sĩ chỉ định, mã bệnh khi mở lại form hoặc sau khi lưu (`dgChiDinhCLS_SelectionChanged`), và lỗi chưa lưu chỉ định (trạng thái `Thêm`/`Chỉnh`) nhưng bấm `F2` vẫn gọi ký số `cks.chidinhcls` (`YEUCAU#990`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1126
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/990
+- 📗: [Mo-ta-loi-1126-sua-loi-phim-tat-va-hien-thi-chi-dinh-dvkt-tu-do.md](../../Mo-ta-he-thong/REGISTER/Mo-ta-loi-1126-sua-loi-phim-tat-va-hien-thi-chi-dinh-dvkt-tu-do.md)
+- 📕: Trên `Register` -> `Chỉ định DVKT tự do`: (1) Ở trạng thái `Thêm`/`Chỉnh`, `F2`/`Enter` mở danh sách bác sĩ/ICD và không gọi ký số khi chưa Lưu; (2) Sau khi Lưu hoặc mở lại form vẫn giữ đầy đủ Bác sĩ chỉ định và mã bệnh; (3) Kiểm thử lại luồng ký số `YEUCAU#990` (`cks.chidinhcls = 1|2`).
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1126/debug-image-register-frmcanlamsang-f2-enter-bacsi-icd.jpg)
+
 ## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Build và phát hành đồng bộ `HospitalRegister.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`).
 - 🐛: Không.
