@@ -6,6 +6,33 @@
 
 #
 
+## [v.3.26.1208.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612081-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612081-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612081-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Phát hành `HospitalRegister.exe` đồng bộ bộ thư viện QĐ 3556/4750 (`OTH.Entity`, `OTH.Adapter` — `ACheckTheBHYT2018.CapNhatTienLuyKeMienCungChiTra` giới hạn cập nhật `tongtienbn_luyke` và `ngaymienct` theo đúng `makb` / `maba` mới nhất).
+- 🐛: Tránh ghi đè `tongtienbn_luyke` / `ngaymienct` vào các đợt khám / nội trú cũ khi tra cứu miễn cùng chi trả (`#57590`, `#57616`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167#issuecomment-57590 (hdhiswork/TOLAPTRINH#167)
+- 📗: Không phát sinh bảng/cột mới tại module EXE. Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: `HospitalRegister.exe`: Tiếp nhận & check thẻ BHYT chỉ cập nhật lũy kế miễn cùng chi trả cho đúng đợt khám/nội trú hiện tại.
+- ✨: Cập nhật từ `HosReg.Code`: Bổ sung **`BAĐT - Ký số Phiếu nghỉ ốm`** và **`BAĐT - Hủy Ký Phiếu nghỉ ốm`** trên `FrmNghiOm` (mở từ Danh sách BN đã đăng ký `FrmDangKyBH`), gửi ký số BAĐT qua `HOSO.KySoEMR` với mã mẫu `EMR130018`.
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1083](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083#issuecomment-56853 (hdhiswork/YEUCAU#1083))
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+- ✨: Cập nhật từ `HosReg.DataAccess`: Không phát sinh tính năng mới.
+- 🐛: Sửa lỗi SQL `42601: each UNION query must have the same number of columns` khi nạp `Danh sách bệnh nhân đăng ký` trên `FrmDangKyBH` (`DmBenhNhanAdapter.GetBenhNhanDK`, nhánh `pTaiKham == 1`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1124
+- 📗: [Mo-ta-loi-1124-sua-sql-union-ds-dang-ky.md](../../Mo-ta-he-thong/REGISTER/Mo-ta-loi-1124-sua-sql-union-ds-dang-ky.md)
+- 📕: Trên `FrmDangKyBH`, chọn tab `Danh sách bệnh nhân đăng ký` hoặc bấm Làm mới (`btnRefreshDK`) nạp danh sách bệnh nhân bình thường.
+  - ![Danh sách bệnh nhân đăng ký](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1124/202612051326-395_debug-image-register-frmdangkybh-bridge-dsdangky.png)
+  - 🎬 [Video kiểm chứng Bridge (48s)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-1124/202612051326-397_video_agy-issue-1124-dangkybh_1796477211733.mp4)
+- ✨: Cập nhật từ `HosReg.Code`: Hỗ trợ mở nhanh danh sách bác sĩ chỉ định và danh sách ICD bằng phím `Enter` / `F2` trên form Chỉ định DVKT tự do (`FrmCanLamSang`); giới hạn phím tắt `F2` gọi ký số CLS chỉ hoạt động ở trạng thái `Xem`.
+- 🐛: Sửa lỗi `FrmCanLamSang` bị mất hiển thị Bác sĩ chỉ định, mã bệnh khi mở lại form hoặc sau khi lưu (`dgChiDinhCLS_SelectionChanged`), và lỗi chưa lưu chỉ định (trạng thái `Thêm`/`Chỉnh`) nhưng bấm `F2` vẫn gọi ký số `cks.chidinhcls` (`YEUCAU#990`).
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1126
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/990
+- 📗: [Mo-ta-loi-1126-sua-loi-phim-tat-va-hien-thi-chi-dinh-dvkt-tu-do.md](../../Mo-ta-he-thong/REGISTER/Mo-ta-loi-1126-sua-loi-phim-tat-va-hien-thi-chi-dinh-dvkt-tu-do.md)
+- 📕: Trên `Register` -> `Chỉ định DVKT tự do`: (1) Ở trạng thái `Thêm`/`Chỉnh`, `F2`/`Enter` mở danh sách bác sĩ/ICD và không gọi ký số khi chưa Lưu; (2) Sau khi Lưu hoặc mở lại form vẫn giữ đầy đủ Bác sĩ chỉ định và mã bệnh; (3) Kiểm thử lại luồng ký số `YEUCAU#990` (`cks.chidinhcls = 1|2`).
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1126/debug-image-register-frmcanlamsang-f2-enter-bacsi-icd.jpg)
+
 ## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật từ `HosReg.Code`: Hỗ trợ mở nhanh danh sách bác sĩ chỉ định và danh sách ICD bằng phím `Enter` / `F2` trên form Chỉ định DVKT tự do (`FrmCanLamSang`); giới hạn phím tắt `F2` gọi ký số CLS chỉ hoạt động ở trạng thái `Xem`.
 - 🐛: Sửa lỗi `FrmCanLamSang` bị mất hiển thị Bác sĩ chỉ định, mã bệnh khi mở lại form hoặc sau khi lưu (`dgChiDinhCLS_SelectionChanged`), và lỗi chưa lưu chỉ định (trạng thái `Thêm`/`Chỉnh`) nhưng bấm `F2` vẫn gọi ký số `cks.chidinhcls` (`YEUCAU#990`).
