@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1217.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612170-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612170-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612170-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành `HospitalRegister.exe` liên kết với `HosReg.Code.v.3.26.1217.0`, `DH.XML4750.v.1.26.1217.0`, `DataHelper.v.1.26.1217.1`, `OTH.Adapter.v.1.26.1217.0`, `OTH.XForms.v.1.26.1217.0`.
+- 🐛: Đảm bảo khi sửa thông tin / đổi đối tượng từ BHYT (`01`) sang Thu phí (`06`) trên `FrmDangKyBH`, hệ thống tự động gọi `RemoveXML130()` xóa sạch dữ liệu `xml130` cũ tránh lỗi `onlyIn130`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/203
+- 📗: Không thay đổi DDL mới trong EXE này. Mô tả: [Mo-ta-tolaptrinh-203-doisoat-xml130-khong-ho-so-vang-tang-toc.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH/Mo-ta-tolaptrinh-203-doisoat-xml130-khong-ho-so-vang-tang-toc.md)
+- 📕: Tiếp đón (`HospitalRegister.exe`) -> Đăng ký KCB (`FrmDangKyBH`) -> Sửa đổi đối tượng khám.
+![E2E-4d Register Đổi đối tượng sang 06 gọi RemoveXML130](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-203/debug-image-bhxh-reg-e2e4d-doituong-removexml130.png)
+
 ## [v.3.26.1215.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612152-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612152-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612152-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ cập nhật `HosReg.Monitor.dll` (ghi `ngay` khi gọi số, dọn số cũ theo tên máy) & `HosReg.Code.dll` (`DeleteCalledMonitorAfterSave` an toàn khi lỗi mạng).
 - 🐛: Sửa lỗi 2 máy tiếp nhận cùng phân khu trùng số Bàn xóa nhầm dòng gọi số của nhau trên TV; lỗi mất kết nối ngay sau khi Lưu đăng ký làm form kẹt ở trạng thái Thêm.
