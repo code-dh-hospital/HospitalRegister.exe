@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
+- ✨: LOI#1151: HospitalRegister.exe - Nhận bệnh lưu được đăng ký khi cổng BHXH trả mã 004 "Thẻ cũ còn giá trị sử dụng nhưng đã được cấp thẻ mới" (không còn bị chặn bởi reg.thongtuyen.ketqua = 1); thẻ mới đã hiệu lực thì hỏi cập nhật sang thẻ mới.
+- 🐛: Đóng gói lại với DLL đã phát hành của LOI#1151 (OTH.XForms, HosReg.Code): hết chặn lưu 004, ngaybd_gh/ngaykt_gh ghi đúng (sửa khóa "ngaybd_gh", parse ngày an toàn), gtTheTuMoi rỗng không bị đổi thẻ. Mã lỗi thật 010/051/060/070 vẫn chặn.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1151
+- 📗: Zero-DDL - không đổi cấu trúc CSDL, không thêm tham số.
+- 📕: Chi tiết: [Mo-ta-loi-1151-luu-dang-ky-the-cu-con-han-the-moi-004.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH-THONGTUYEN/Mo-ta-loi-1151-luu-dang-ky-the-cu-con-han-the-moi-004.md) (Local: [Mo-ta-he-thong](../../Mo-ta-he-thong/BHXH-THONGTUYEN/Mo-ta-loi-1151-luu-dang-ky-the-cu-con-han-the-moi-004.md)). E2E 14 ca: sau sửa 98/98 PASS.
+  - ![Register 004 TRƯỚC/SAU](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1151/debug-image-register-frmdangkybh-truoc-sau-004.png)
+
 ## [v.3.26.1222.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612220-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612220-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612220-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật DLL `HosReg.DataAccess`: tối ưu `GetBenhNhanDK` dùng range SARGable `ngaydk` & `LEFT JOIN LATERAL`, giảm ~70% buffer I/O.
 - 🐛: Khắc phục lỗi Danh sách tiếp nhận đăng ký (`FrmDangKyBH` / `FrmDangKyKSK`) và ô Phòng khám (`dgPhong`) hiển thị dư dòng tên bệnh nhân khi lập Bệnh án ngoại trú (BANT) (`HosReg.DataAccess`).
