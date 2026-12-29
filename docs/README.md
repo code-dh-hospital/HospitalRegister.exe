@@ -6,6 +6,38 @@
 
 #
 
+## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#302 · PR #889)
+- **Mục đích & màn hình:** `Register` (`HospitalRegister.exe`) → **Đăng ký KCB** (`FrmDangKyBH`) và **Đăng ký KSK** (`FrmDangKyKSK`). Cho phép cắt mốc ngày vào viện khi kiểm tra bệnh án ngoại trú (`BANT`) chưa kết thúc (`ravien = 0`) từ `01/01/2027` mà không cần sửa dữ liệu lâm sàng 2025/2026 và không bị tái phát chặn khi hồ sơ cũ bị `TraVeDangDT` mở lại `ravien = 0` nhưng vẫn giữ `ngayrv`.
+- **Mặc định:** **TẮT** (`null` khi chưa có dòng `register_option` trong `current.coderun`) — giữ nguyên 100% hành vi kiểm tra cũ cho các bệnh viện không cấu hình.
+- **Cách bật / tắt (có hiệu lực ngay ở lần Lưu kế tiếp, không cần restart `HospitalRegister.exe`):**
+  > Lưu ý: bảng `current.coderun` **không** có PK/UNIQUE trên cột `code`, nên dùng `DELETE` rồi `INSERT` (không dùng `ON CONFLICT`).
+  ```sql
+  -- BẬT cutoff 2027-01-01 (ví dụ PKĐK Phương Nam 96148 & PKĐK Nam Phương 96152):
+  DELETE FROM current.coderun WHERE code = 'register_option';
+  INSERT INTO current.coderun (code, description, value)
+  VALUES ('register_option', 'Tuy chon phan he Nhan benh (TOLAPTRINH#302 / Item #362 PA 1)', '{"BantCheckFromDate":"2027-01-01"}');
+
+  -- TẮT (quay về mặc định kiểm tra toàn bộ BANT):
+  DELETE FROM current.coderun WHERE code = 'register_option';
+  ```
+- **Yêu cầu CSDL / tương thích ngược:** **Zero-DDL 100%** (PostgreSQL 9.4+). Giữ nguyên overload 2 tham số `ktBNNoiNgoaiTru(string, int)` cho `HosHrm` và caller cũ; nhánh kiểm tra nội trú (`pNamVien = 1`) không đổi. Giá trị JSON lỗi hoặc sai định dạng `yyyy-MM-dd` tự fail-closed về `null` (vẫn chặn chặt).
+- **Phát hành đồng bộ (DAG):** `HosReg.DataAccess` → `HosReg.BusinessLogic` → `HosReg.Code` → `Register` (`HospitalRegister.exe`).
+- **Phiên bản tương thích:** `HosReg.DataAccess v.1.26.1230.0`, `HosReg.BusinessLogic v.1.26.1230.0`, `HosReg.Code v.3.26.1230.0`, `Register v.3.26.1230.0`.
+- **Hướng dẫn:** [Wiki dh-assets/dh-huong-dan](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) · Theo dõi: [TOLAPTRINH#302](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/302)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Register] Phát hành đồng bộ `HospitalRegister.exe` kèm `HosReg.DataAccess`, `HosReg.BusinessLogic`, `HosReg.Code` hỗ trợ tùy chọn `current.coderun` (`code = 'register_option'`, khóa `BantCheckFromDate`, định dạng chặt `yyyy-MM-dd`, mặc định TẮT, fail-closed) bỏ qua kiểm tra BANT cũ trước ngày cấu hình tại `Đăng ký KCB` / `KSK`.
+- 🐛: Khắc phục tình trạng chặn cứng khi đăng ký khám ngoại trú mới cho bệnh nhân còn hồ sơ BANT cũ `< 2027-01-01` (`ravien = 0`, kể cả ca bị `TraVeDangDT` mở lại từ năm 2025) khi đơn vị chuyển sang giám định BAĐT từ `01/01/2027`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/302
+- 📗: Zero-DDL 100% (PG 9.4+). SARGable `AND nt.ngayvv >= :ngayvv_tu`, `Index Scan using bnnoitru_idx_fees1` (`0.098–0.099 ms`, 0 `Seq Scan`).
+- 📕: Đã kiểm thử đơn vị 13/13 PASS, build Release 0 lỗi, review độc lập `PASS WITH P2` (0 P0/P1), kiểm chứng E2E trên DB clone `pkpn_26122026_full` (`96148`, 0% PII — Case 1 TẮT, Case 2 BẬT `2027-01-01` + Chỉnh lại OK, Case 3A biên `2027-01-01`, Case 3B/3C fail-closed):
+  - ![Đối chiếu Trước/Sau (TẮT vs BẬT 2027-01-01)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-item-362/202612291502-709_composed_horizontal_1798556559067.png)
+  - ![Case 1 — Option TẮT (chặn cứng BANT cũ < 2027-01-01)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-362/202612291502-705_item362_case1_before_blocked_v2.png)
+  - ![Case 2 — Option BẬT 2027-01-01 (Lưu thành công, maba=NULL)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-362/202612291502-706_item362_case2_after_saved.png)
+  - ![Case 3A — Biên ngayvv = 2027-01-01 (vẫn chặn cứng)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-362/202612291502-707_item362_case3a_boundary_2027_blocked.png)
+  - ![Case 3B — Fail-Closed ngày sai định dạng abc (vẫn chặn cứng)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-362/202612291502-708_item362_case3b_failclosed_invalid_blocked.png)
+
 ## [v.3.26.1229.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#284 · PR #856)
 - **Màn hình:** Register → **Nhận bệnh** (Thêm / Chỉnh); Printer → **In phiếu KCB** (chuột phải lưới bệnh nhân → *Tra cứu lũy kế miễn cùng chi trả*, *Chỉnh thông tin*); Treatment → **Chỉnh đối tượng**, **Bảo hiểm 2**.
