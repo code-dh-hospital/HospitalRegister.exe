@@ -6,6 +6,24 @@
 
 #
 
+## [v.3.26.1229.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612290-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#284 · PR #856)
+- **Màn hình:** Register → **Nhận bệnh** (Thêm / Chỉnh); Printer → **In phiếu KCB** (chuột phải lưới bệnh nhân → *Tra cứu lũy kế miễn cùng chi trả*, *Chỉnh thông tin*); Treatment → **Chỉnh đối tượng**, **Bảo hiểm 2**.
+- **Mặc định:** bật sẵn, không có tham số mới. Kiểm tra thông tuyến khi lưu theo `reg.thongtuyen` (có KTTT thì mới ghi trường nguồn cổng); ngưỡng miễn = 6 x `luongtt`.
+- **Yêu cầu CSDL / dịch vụ:** Zero-DDL, PostgreSQL 9.2+. Bảng `current.lichsuthongtuyen` không bắt buộc (thiếu thì chỉ ghi log cảnh báo). Cần kết nối cổng BHXH như hiện tại.
+- **Phát hành đồng bộ (DAG):** `OTH.Adapter` → `HosReg.DataAccess` → `OTH.XForms` → `HosReg.Plus` → `HosReg.Code` → `Treatment`, `Prescription`, `HosPrinter` → `HospitalRegister.exe`, `Printer.exe`. Không có API mới dùng chéo giữa các DLL.
+- **Hướng dẫn:** [Wiki dh-assets/dh-huong-dan](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) · Mô tả: [Mo-ta-tolaptrinh-284-luy-ke-mcct-bao-toan-truong-kttt.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH-THONGTUYEN/Mo-ta-tolaptrinh-284-luy-ke-mcct-bao-toan-truong-kttt.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Register] TOLAPTRINH#284: Cập nhật DLL `OTH.Adapter`, `HosReg.DataAccess`, `OTH.XForms`, `HosReg.Plus`, `HosReg.Code`: Nhận bệnh tự ghi nhận tiền lũy kế cùng chi trả từ cổng BHXH và không ghi đè trường nguồn KTTT khi sửa hành chính / KSK.
+- 🐛: Mất lũy kế cổng (lưu `0`), Chỉnh ghi đè lũy kế/ngày miễn/thẻ gia hạn, KSK ghi `NULL` các trường KTTT.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/284
+- 📗: Zero-DDL, không thêm tham số; câu cập nhật theo `(mabn, makb)` / `(mabn, maba)` dùng index sẵn có (Index Scan 0,024 ms trên ~894 nghìn lượt). Mô tả: [Mo-ta-tolaptrinh-284-luy-ke-mcct-bao-toan-truong-kttt.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/BHXH-THONGTUYEN/Mo-ta-tolaptrinh-284-luy-ke-mcct-bao-toan-truong-kttt.md) (Local: [Mo-ta-he-thong](../../Mo-ta-he-thong/BHXH-THONGTUYEN/Mo-ta-tolaptrinh-284-luy-ke-mcct-bao-toan-truong-kttt.md))
+- 📕: E2E cổng BHXH GIẢ LẬP trên DB tái hiện PKĐK Phương Nam `tmp_repro_pkpn_luyke_2812`: SAU sửa 27/27 PASS (TRƯỚC sửa 12/27 - tái hiện đúng lỗi); review độc lập chỉ-đọc 6 vòng (vòng cuối 0 P0/P1), đã xử lý 1 P0 + 4 P1 + các P2.
+  - ![Thêm mới TRƯỚC/SAU](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-284/debug-image-register-frmdangkybh-truoc-sau-284-them-moi.png)
+  - ![Chỉnh sửa hành chính TRƯỚC/SAU](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-284/debug-image-register-frmdangkybh-truoc-sau-284-chinh.png)
+  - ![Vượt ngưỡng 6 x LCS TRƯỚC/SAU](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-284/debug-image-register-frmdangkybh-truoc-sau-284-vuot-nguong.png)
+
 ## [v.3.26.1228.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612280-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612280-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612280-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
