@@ -6,6 +6,22 @@
 
 #
 
+## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#283)
+- **Mục đích & màn hình:** `HospitalRegister.exe` (tích hợp `HosReg.Code/Forms/FrmCanLamSang.cs` — `KySoPhieuChiDinhClsHelper`) — phát hành đồng bộ chuẩn hóa luồng ký số Phiếu chỉ định CLS tại Tiếp nhận theo nguyên tắc **3 tầng DH-EMR**.
+- **Mặc định bật/tắt:** Kích hoạt qua phím tắt `F2` / nút in ký số trên `FrmCanLamSang` khi cấu hình `cks.url`. Quy trình trình ký do Tầng 3 (`EMR_KY_THEO_QUY_TRINH` trên `dh-chukyso-go`) quyết định.
+- **Yêu cầu CSDL / dịch vụ:** **Zero-DDL 100%** (PostgreSQL 9.4+). Tương thích `dh-chukyso-go v1.26.1228.1+`, `dh-emr-web-go` (`a134ab52ed`), `XtraRPT` (`PR #848`+) và `HosReg.Code`.
+- **Hướng dẫn:** [Wiki dh-assets/dh-huong-dan](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) · Đặc tả: [Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-chuan-hoa-ky-so-emr-3-tang-4-nhom-tolaptrinh-283.md)
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Register | TOLAPTRINH#283] Phát hành đồng bộ `HospitalRegister.exe` kèm `HosReg.Code`: chuẩn hóa `MaNvTrinhKy` trong `KySoPhieuChiDinhClsHelper` (`FrmCanLamSang.cs`) sử dụng `XtraRPT.Xtra.GetManvByTaikhoanlv(FrmMain.strUserName)` và bổ sung `TenPhieu = pDienGiai`.
+- 🐛: Bỏ gán `MaNvTrinhKy = sMaBacSi` (bác sĩ chỉ định thay vì người đăng nhập thật) và bỏ khóa cứng `emrContext.NguoiKyTheoThuTu[1] = sMaBacSi;`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/283
+- 📗: Zero-DDL 100%.
+- 📕: Đã kiểm chứng E2E trên `HospitalRegister.exe` → `FrmDangKyBH` → `FrmCanLamSang` (`F2` → `XFrmPdfSignVerification`) trên `pkpn_26122026_full` (`0% PII`):
+  - ![E2E DH.EMR & HosReg.Code (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300423-910_composed-283-emr-hosreg-v2.png)
+  - ![E2E dh-emr-web-go Case 3 (0% PII)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-283/202612300609-911_dh_emr_web_go_case3_clean.png)
+
 ## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FHospitalRegisterexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng (TOLAPTRINH#302 · PR #889)
 - **Mục đích & màn hình:** `Register` (`HospitalRegister.exe`) → **Đăng ký KCB** (`FrmDangKyBH`) và **Đăng ký KSK** (`FrmDangKyKSK`). Cho phép cắt mốc ngày vào viện khi kiểm tra bệnh án ngoại trú (`BANT`) chưa kết thúc (`ravien = 0`) từ `01/01/2027` mà không cần sửa dữ liệu lâm sàng 2025/2026 và không bị tái phát chặn khi hồ sơ cũ bị `TraVeDangDT` mở lại `ravien = 0` nhưng vẫn giữ `ngayrv`.
